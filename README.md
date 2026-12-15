@@ -62,6 +62,7 @@ docs/ai/                       orchestration · tools (MCP) · guardrails
 automations/n8n/               importable n8n workflows (AI review triage, right-request escalation)
 scripts/, Makefile             setup · doctor · check (secret scan, links, hook tests)
 templates/product-repo/        AGENTS.md pointer + architecture-guard CI to copy into product repos
+sandbox/otogpt-api/            compiling .NET 9 Clean Architecture skeleton (CI builds + tests it)
 repos/                         product repos are cloned here (git-ignored)
 ```
 

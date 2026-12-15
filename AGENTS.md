@@ -50,6 +50,7 @@ docs/architecture/        ← stack rules per layer + ADRs
 docs/features/<feature>/  ← spec.md, tasks.md, test-plan.md per feature
 docs/ai/                  ← orchestration, tools (MCP), guardrails
 automations/n8n/          ← n8n workflows (outside the app; API-only, PII-masked)
+sandbox/otogpt-api/       ← compiling .NET 9 Clean Architecture skeleton: run domain tasks + tests without product repo access
 .claude/                  ← agents, skills, commands, settings, hooks
 repos/otogpt-api|otogpt-mobile|otogpt-admin   ← cloned product code (not committed)
 ```

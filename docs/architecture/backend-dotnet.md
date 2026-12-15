@@ -29,6 +29,12 @@ Dependencies point inward: Api → Infrastructure → Application → Domain. Do
 - **Background jobs**: idempotent, safe to re-run, with a unique key per side effect (e.g. one push per reminder per day).
 - **OpenAPI** is the contract. Endpoint changes must match `contracts/*.yaml` in the workspace.
 
+## Licensing note
+MediatR (v13+) and FluentAssertions (v8+) are now commercially licensed. Keep the versions the API already uses, or confirm the licence before upgrading. Agents must not add or upgrade these packages without a human decision.
+
+## Sandbox
+`sandbox/otogpt-api` is a compiling copy of this layout. Pure Domain tasks (e.g. T02) can be built and tested there first, then ported to the product repo.
+
 ## Commands
 ```bash
 dotnet build

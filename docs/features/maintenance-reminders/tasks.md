@@ -8,7 +8,7 @@ How to run a task: `/start-task <ID>` in Claude Code, or paste the "Prompt" line
 | ID | Task | Repo | Agent | Depends on | Gate | Status |
 |---|---|---|---|---|---|---|
 | T01 | Confirm the contract and data model against the real API | workspace + api (read) | planner | – | 🧑 | todo |
-| T02 | Domain: reminder entities + due calculator (pure) | api | backend-dev | T01 | – | todo |
+| T02 | Domain: reminder entities + due calculator (pure) | api (or `sandbox/otogpt-api`) | backend-dev | T01 | – | todo |
 | T03 | Persistence: EF Core configuration + migration | api | backend-dev | T02 | 🧑 migration | todo |
 | T04 | Application: commands and queries + validators + auth | api | backend-dev | T03 | – | todo |
 | T05 | API endpoints + contract and integration tests | api | backend-dev | T04 | – | todo |
