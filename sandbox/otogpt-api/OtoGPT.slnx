@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OtoGPT.Api/OtoGPT.Api.csproj" />
+    <Project Path="src/OtoGPT.Application/OtoGPT.Application.csproj" />
+    <Project Path="src/OtoGPT.Domain/OtoGPT.Domain.csproj" />
+    <Project Path="src/OtoGPT.Infrastructure/OtoGPT.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OtoGPT.Domain.Tests/OtoGPT.Domain.Tests.csproj" />
+  </Folder>
+</Solution>

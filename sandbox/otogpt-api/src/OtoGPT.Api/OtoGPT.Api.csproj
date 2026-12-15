@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- Api: endpoints, auth (Supabase JWT), DI composition root. -->
+  <ItemGroup>
+    <ProjectReference Include="..\OtoGPT.Infrastructure\OtoGPT.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

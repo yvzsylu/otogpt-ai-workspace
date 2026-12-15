@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Infrastructure: EF Core, FCM, OpenRouter, jobs. Implements Application ports. -->
+  <ItemGroup>
+    <ProjectReference Include="..\OtoGPT.Application\OtoGPT.Application.csproj" />
+  </ItemGroup>
+</Project>

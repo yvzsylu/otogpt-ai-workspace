@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <!-- The product API targets .NET 9 (see AGENTS.md). RollForward lets tests run where only a newer runtime exists. -->
+    <TargetFramework>net9.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+</Project>

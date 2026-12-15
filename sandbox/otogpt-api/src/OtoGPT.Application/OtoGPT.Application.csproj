@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Application: use cases (CQRS) and ports. Depends only on Domain. -->
+  <ItemGroup>
+    <ProjectReference Include="..\OtoGPT.Domain\OtoGPT.Domain.csproj" />
+  </ItemGroup>
+</Project>

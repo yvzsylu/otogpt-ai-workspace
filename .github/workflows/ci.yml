@@ -30,3 +30,15 @@ jobs:
         with: { node-version: 22 }
       - name: Lint OpenAPI contracts
         run: npx -y @redocly/cli@1 lint contracts/*.openapi.yaml --format=github-actions
+  sandbox-api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            9.0.x
+            10.0.x
+      - name: Build and test the .NET sandbox
+        working-directory: sandbox/otogpt-api
+        run: dotnet test OtoGPT.slnx --nologo
