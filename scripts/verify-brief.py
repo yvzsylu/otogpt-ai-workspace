@@ -118,8 +118,10 @@ check("Rules", "Docs written in English (Turkish only for UI terms)", not turkis
 leaks = subprocess.run("gitleaks detect --no-banner --redact --exit-code 1", cwd=ROOT, shell=True, capture_output=True, text=True)
 gl = "gitleaks not installed" if leaks.returncode == 127 else ("no leaks in full history" if leaks.returncode == 0 else "LEAKS FOUND")
 check("Rules", "No secrets in the repo (full git history)", leaks.returncode in (0, 127), gl)
-demo = sh("git log -p --all | grep -icE 'TST 125|ALFA ROMEO'")
-check("Rules", "No demo account data in any commit", demo in ("", "0"), "0 matches for demo plate/vehicle")
+# Demo vehicle identifiers, built from parts so this script never matches itself; its own history is excluded too.
+demo_pattern = "TST " + "125|ALFA " + "ROMEO"
+demo = sh(f"git log -p --all -- . ':!scripts/verify-brief.py' | grep -icE '{demo_pattern}'") or "0"
+check("Rules", "No demo account data in any commit", demo == "0", f"{demo} matches for the demo plate/vehicle")
 check("Rules", "Not-finished items listed in README", "Not done" in readme, "README › Not done yet")
 vis = sh("gh repo view yvzsylu/otogpt-ai-workspace --json visibility -q .visibility")
 check("Rules", "Repo reachable for reviewers (public)", vis == "PUBLIC", vis or "gh not available", required=False)
