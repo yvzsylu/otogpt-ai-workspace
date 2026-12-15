@@ -15,7 +15,7 @@ OtoGPT is an automotive super app (App Store + Google Play, real users). It brin
 - **B2B**: corporate fleet drivers. They log in with **plate + password** and use service rights (quotas) defined by their company.
 - **Stations**: service points. They use a station mode in the same app (PIN, QR scanner, plate payment, appointments).
 
-More: [docs/product/context.md](docs/product/context.md) · Screens and flows: [docs/product/app-map.md](docs/product/app-map.md)
+More: [docs/product/context.md](docs/product/context.md) · AI features: [docs/product/ai-strategy.md](docs/product/ai-strategy.md) · Screens and flows: [docs/product/app-map.md](docs/product/app-map.md)
 
 ## 2. Architecture: hard rules
 
