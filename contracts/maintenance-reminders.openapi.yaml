@@ -2,6 +2,9 @@ openapi: 3.1.0
 info:
   title: OtoGPT API - Maintenance reminders
   version: 0.1.0-draft
+  license:
+    name: Proprietary
+    identifier: LicenseRef-Proprietary
   description: |
     Contract-first draft for the maintenance reminders feature.
     Spec: docs/features/maintenance-reminders/spec.md. Confirmed against the real API in task T01.
@@ -13,7 +16,9 @@ security:
   - bearerAuth: []
 tags:
   - name: Reminders
+    description: Vehicle owner and driver endpoints
   - name: Admin
+    description: OtoGPT operations (admin panel)
 paths:
   /v1/me/reminders:
     get:
@@ -42,6 +47,7 @@ paths:
     get:
       tags: [Reminders]
       operationId: getVehicleReminders
+      summary: All reminders and odometer status of one vehicle
       parameters: [ { $ref: '#/components/parameters/VehicleId' } ]
       responses:
         '200':
@@ -54,6 +60,7 @@ paths:
     put:
       tags: [Reminders]
       operationId: updateReminderSettings
+      summary: Set km, last service, inspection/insurance dates and per-type switches
       parameters: [ { $ref: '#/components/parameters/VehicleId' } ]
       requestBody:
         required: true
@@ -72,6 +79,7 @@ paths:
     post:
       tags: [Reminders]
       operationId: addOdometerReading
+      summary: Record the current km of a vehicle
       parameters: [ { $ref: '#/components/parameters/VehicleId' } ]
       requestBody:
         required: true
@@ -91,6 +99,7 @@ paths:
     post:
       tags: [Reminders]
       operationId: completeReminder
+      summary: Mark a reminder done and start the next cycle
       parameters: [ { $ref: '#/components/parameters/ReminderId' } ]
       requestBody:
         required: true
@@ -114,6 +123,7 @@ paths:
     post:
       tags: [Reminders]
       operationId: snoozeReminder
+      summary: Snooze a reminder for 7 days
       parameters: [ { $ref: '#/components/parameters/ReminderId' } ]
       requestBody:
         content:
@@ -133,6 +143,7 @@ paths:
     get:
       tags: [Admin]
       operationId: listReminderRules
+      summary: List default reminder rules (admin)
       responses:
         '200':
           description: Default rules per type
@@ -146,6 +157,7 @@ paths:
     put:
       tags: [Admin]
       operationId: updateReminderRule
+      summary: Change a default reminder rule (admin, audit-logged)
       parameters:
         - name: type
           in: path

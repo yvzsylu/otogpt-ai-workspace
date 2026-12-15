@@ -7,8 +7,10 @@ echo "1/4 Secret scan"
 if command -v gitleaks >/dev/null 2>&1; then
   gitleaks detect --no-banner --redact -v >/dev/null 2>&1 && echo "  ✓ gitleaks clean" || { echo "  ✗ gitleaks found secrets"; fail=1; }
 else
-  if git ls-files -z | xargs -0 grep -EnI 'sk-or-v1-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{35}|gh[pousr]_[A-Za-z0-9]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----' \
-      -- ':!scripts/test-hooks.sh' 2>/dev/null | grep -v '^\.claude/hooks/'; then echo "  ✗ possible secret"; fail=1
+  # hook scripts and their tests contain the patterns on purpose
+  if git ls-files -- . ':!scripts/test-hooks.sh' ':!.claude/hooks/*' ':!scripts/check.sh' | tr '\n' '\0' \
+      | xargs -0 grep -EnI 'sk-or-v1-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{35}|gh[pousr]_[A-Za-z0-9]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----' 2>/dev/null; then
+    echo "  ✗ possible secret"; fail=1
   else echo "  ✓ no secret patterns (install gitleaks for a full scan)"; fi
 fi
 echo "2/4 JSON config"
