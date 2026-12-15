@@ -1,9 +1,32 @@
 name: ci
-on: [push, pull_request]
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
 jobs:
-  check:
+  secrets:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Lint & test
-        run: make check
+        with: { fetch-depth: 0 }
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  workspace-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: JSON config, markdown links, guard hooks
+        run: |
+          chmod +x scripts/*.sh .claude/hooks/*.sh
+          ./scripts/check.sh
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Lint OpenAPI contracts
+        run: npx -y @redocly/cli@1 lint contracts/*.openapi.yaml --format=github-actions

@@ -1,0 +1,7 @@
+# Human owners must approve changes to sensitive areas. Replace the placeholders with real GitHub teams.
+*                         @otogpt/product-owner
+/contracts/               @otogpt/backend-lead @otogpt/mobile-lead
+/.claude/settings.json    @otogpt/tech-lead
+/.claude/hooks/           @otogpt/tech-lead
+/.mcp.json                @otogpt/tech-lead
+/docs/ai/guardrails.md    @otogpt/tech-lead
