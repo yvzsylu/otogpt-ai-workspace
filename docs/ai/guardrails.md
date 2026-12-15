@@ -38,6 +38,7 @@ Rules every agent (and human) follows. Each rule says **how it is enforced**, be
 
 ## 5. Code review
 - Every PR: **green CI + reviewer agent report + human approval**. Agents never merge, force-push or push to `main`.
+- **Enforced on GitHub**: `main` is protected. Force pushes and deletion are blocked, and the 4 CI checks (`secrets`, `workspace-checks`, `contract`, `sandbox-api`) are required before a merge.
 - **CODEOWNERS** require the tech lead for `Migrations/`, auth, payments, push sending, `contracts/` and `.claude/settings.json`.
 - PRs stay small (aim for < 400 changed lines, excluding generated files). Big diffs get split.
 - **New dependencies** need a reason in the PR (licence, maintenance, size). The agent asks before adding one.
