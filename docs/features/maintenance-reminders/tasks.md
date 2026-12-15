@@ -9,6 +9,7 @@ How to run a task: `/start-task <ID>` in Claude Code, or paste the "Prompt" line
 |---|---|---|---|---|---|---|
 | T01 | Confirm the contract and data model against the real API | workspace + api (read) | planner | – | 🧑 | todo |
 | T02 | Domain: reminder entities + due calculator (pure) | api (or `sandbox/otogpt-api`) | backend-dev | T01 | – | **done in sandbox** (PR: feat/maint-rem-T02-due-calculator); port to api + `VehicleReminder`/lead-km → T02b |
+| T02b | `VehicleReminder` entity, `LeadKm`, port sandbox code to api; reviewer minors (km-only without service km, tz fallback test) | api | backend-dev | T02 | – | todo |
 | T03 | Persistence: EF Core configuration + migration | api | backend-dev | T02 | 🧑 migration | todo |
 | T04 | Application: commands and queries + validators + auth | api | backend-dev | T03 | – | todo |
 | T05 | API endpoints + contract and integration tests | api | backend-dev | T04 | – | todo |
