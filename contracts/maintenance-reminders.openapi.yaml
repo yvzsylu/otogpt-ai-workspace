@@ -227,9 +227,9 @@ components:
       type: object
       required: [kind, route]
       properties:
-        kind: { type: string, enum: [find_station, insurance_quote, inspection_info] }
+        kind: { type: string, enum: [maintenance_request, find_station, insurance_quote, inspection_info, request_service_right] }
         serviceCategory: { type: [string, 'null'], example: service }
-        route: { type: string, description: 'go_router location in the mobile app', example: '/map?category=service' }
+        route: { type: string, description: 'go_router location in the mobile app', example: '/services/maintenance/request?type=periodic' }
     VehicleReminders:
       type: object
       properties:

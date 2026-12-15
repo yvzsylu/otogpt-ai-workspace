@@ -28,7 +28,7 @@ T02–T07 (backend) and T08 (admin) can run **in parallel** with T09–T11 (mobi
 ## T01: Confirm the contract and data model against the real API 🧑
 - **Goal**: make `contracts/maintenance-reminders.openapi.yaml` and §4 of the spec true to the real codebase.
 - **Inputs**: [spec.md](spec.md), the contract, `repos/otogpt-api` (read only), Supabase **dev** schema via MCP (read only).
-- **Do**: find the existing `Vehicle`, `ServiceRecord`, `InsurancePolicy` and notification-device entities, and how background jobs and FCM are done today. Adjust the contract and the "Data model" section below. List any gaps as questions.
+- **Do**: find the existing `Vehicle` (it already has `Kilometre`, `Şasi No`, `Araç sınıfı` in the app), `ServiceRight`, maintenance request, `ServiceRecord`, `InsurancePolicy` and notification-device entities, and how background jobs and FCM are done today. Adjust the contract and the "Data model" section below. List any gaps as questions.
 - **Output**: a PR to the workspace with the contract and data-model diff, plus `docs/features/maintenance-reminders/t01-findings.md`.
 - **Acceptance**: every field in the contract maps to an existing column or a planned new one; open questions are listed.
 - **Prompt**: `Run T01 from docs/features/maintenance-reminders/tasks.md. Read-only on repos/otogpt-api. Do not write code.`
@@ -79,7 +79,7 @@ T02–T07 (backend) and T08 (admin) can run **in parallel** with T09–T11 (mobi
 - **Gate**: the product owner reviews screenshots (from fake data) before merge.
 
 ## T11: Mobile: push and deep links
-- **Do**: map push type `maintenance_reminder` → `/reminders/:id` in `router/notification_route_mapper.dart`; map reminder actions to the service screens (map with the category filter, the insurance quote sheet with the vehicle pre-filled).
+- **Do**: map push type `maintenance_reminder` → `/reminders/:id` in `router/notification_route_mapper.dart`; map reminder actions to the existing flows (*Bakım talebi oluştur* with the type pre-selected, the Lastik tab, Sigorta → *Teklif al* with the vehicle).
 - **Tests**: route-mapper unit tests for every reminder type (AC-7).
 
 ## T12: Analytics

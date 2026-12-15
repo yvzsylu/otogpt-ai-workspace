@@ -16,7 +16,7 @@ For OtoGPT, car services are infrequent, so users have little reason to open the
 | Segment | v1? | Why |
 |---|---|---|
 | **B2C vehicle owners** | ✅ **Primary** | They own the obligation and the decision, and convert directly to bookings. |
-| B2B fleet drivers | ⚠️ Behind a per-company flag, off by default | Maintenance is usually decided by the fleet manager. Reminders must respect company process and service rights. Pilot with 1–2 companies. |
+| B2B fleet drivers | ⚠️ Behind a per-company flag, off by default | Using a service needs a **service right** from the fleet manager (seen in the demo). Without a right, a reminder must lead to the [service right request](../service-right-requests/spec.md) flow, not to a dead end. Pilot with 1–2 companies. |
 | Fleet managers | ❌ v2 | Need a fleet-level view in the admin/fleet panel (see Later). |
 | Stations | ❌ | Not a target of reminders. |
 
@@ -36,15 +36,16 @@ For OtoGPT, car services are infrequent, so users have little reason to open the
 ### 4.1 Reminder types
 | Type | Trigger | Default rule | Data source in v1 | Lead times | Action (deep link) |
 |---|---|---|---|---|---|
-| `periodic_maintenance` | km **or** months, whichever comes first | 15,000 km / 12 months | Last service: OtoGPT service record, or user input. Km: user input. | 30 days / 1,000 km before, on the due date, overdue +7 days | Service stations (map, category = service) |
-| `oil_change` | km or months | 10,000 km / 12 months | Same as above | 14 days / 500 km before, due, overdue +7 days | Service stations (category = service) |
-| `seasonal_tire` | Season window | Winter: from 15 Nov · Summer: from 1 Apr | Calendar only. "I already switched" stops it for the season. | Window start, +14 days if not done | Tire stations (category = tire) |
+| `periodic_maintenance` | km **or** months, whichever comes first | 15,000 km / 12 months | Last service: OtoGPT service record, or user input. Km: the vehicle's `Kilometre` field (see 4.2) | 30 days / 1,000 km before, on the due date, overdue +7 days | Existing **Bakım talebi oluştur** flow, *Periyodik bakım* pre-selected |
+| `oil_change` | km or months | 10,000 km / 12 months | Same as above | 14 days / 500 km before, due, overdue +7 days | **Bakım talebi oluştur**, *Yağ ve filtre* pre-selected |
+| `seasonal_tire` | Season window | Winter: from 15 Nov · Summer: from 1 Apr | Calendar only. "I already switched" stops it for the season. | Window start, +14 days if not done | Lastik tab: nearby tire shops |
 | `inspection` (muayene) | Date | Next inspection date entered by the user | User input (shown in e-Devlet / on the registration) | 30, 7 and 1 days before, overdue +1 day | Inspection service / info screen |
-| `insurance_renewal` | Date | Policy end date | Policies already in the app, or user input | 30, 7 and 1 days before | Insurance quote form, pre-filled with the vehicle |
+| `insurance_renewal` | Date | Policy end date | Policies added via **Poliçe ekle** (the app already promises "days until expiry") | 30, 7 and 1 days before | Sigorta → **Teklif al**, pre-filled with the vehicle |
 
 Default intervals are **admin-configurable rules**, not hard-coded. Users can override intervals per vehicle ("my manual says 20,000 km").
 
 ### 4.2 Mileage in v1
+- **The vehicle already has a `Kilometre` field** (Araçlarım), but it is empty ("Kayıtlı değil") for the demo vehicle. For B2B vehicles the value comes from the fleet (read-only for the driver); for B2C the owner enters it. v1 adds odometer readings behind that field, without a second km concept.
 - The user enters the **current km** at setup, and when completing a service.
 - The API estimates daily km from the last two readings (minimum 7 days apart). Without that, it uses a default of 40 km/day, shown as an *estimate*.
 - If the newest reading is older than 60 days, the app shows a **"Update your km"** prompt on the home card, with one tap and a number pad.
@@ -100,7 +101,7 @@ Given/When/Then. Every criterion maps to at least one test in [test-plan.md](tes
 **Actions**
 - **AC-5** When the user taps **Done** with a date and km, then the cycle resets from those values, an odometer reading is stored and no further push is sent for the old cycle.
 - **AC-6** When the user snoozes, then no push is sent for 7 days, and the reminder returns to its real status afterwards.
-- **AC-7** When the user taps the primary action, then the matching service screen opens with the category (or the vehicle, for insurance) pre-selected.
+- **AC-7** When the user taps the primary action, then the matching flow opens pre-filled: maintenance/oil → *Bakım talebi oluştur* with the type selected; tire → Lastik tab; insurance → *Teklif al* with the vehicle.
 - **AC-8** When a matching service record is created at an OtoGPT station, then the matching reminder is completed automatically.
 
 **Notifications**
@@ -145,4 +146,4 @@ Given/When/Then. Every criterion maps to at least one test in [test-plan.md](tes
 | İYS/KVKK: are reminders commercial messages? | Keep them informational with no offers; **legal review before beta** |
 | Wrong due date damages trust (e.g. a missed inspection) | Inspection and insurance from explicit user dates only; show "based on your input" |
 | Does the API already store vehicle km, the inspection date and the job scheduler? | **Open question to the backend team** (T01 confirms against `repos/otogpt-api`) |
-| B2B quotas: does a reminder suggest using a service right? | v1: B2B off by default; v2 links to the driver's service rights |
+| B2B: reminder without a service right | B2B is off by default in v1; when on, the action becomes "Request a right" ([service right requests](../service-right-requests/spec.md)) |
