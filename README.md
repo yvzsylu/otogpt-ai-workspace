@@ -54,6 +54,7 @@ Other tools: open `docs/features/maintenance-reminders/tasks.md` and paste the t
 - **First fix (from the demo):** a B2B driver without a service right hits a dead end in Tire/Maintenance. The app even says "request it from your fleet manager", but there is no way to do that in the app → [first-fix.md](docs/first-fix.md), solved by the [service right requests](docs/features/service-right-requests/spec.md) spec.
 - **Reminders v1 is product-scoped**: B2C first, B2B behind a flag; 5 reminder types; anti-spam policy; a north-star metric measured as uplift against a 10% holdout.
 - **Contract-first**: the OpenAPI file lets mobile, admin and API work in parallel from day one (`make mock`).
+- **Approval without forcing an app**: the fleet manager can approve right requests from the panel, an e-mail link, or by **replying to an SMS**, chosen per company. The agent must ask before picking a channel (task R05b).
 - **n8n**: an importable AI workflow that triages reviews/support with PII masking, validated JSON and a human in the loop.
 
 ## Layout

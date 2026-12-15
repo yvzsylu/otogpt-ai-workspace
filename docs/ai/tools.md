@@ -36,5 +36,6 @@ VS Code Copilot uses `.vscode/mcp.json` (same servers). Cursor: copy `.mcp.json`
 |---|---|
 | Production Supabase or database | Live personal data; humans only, through CI/CD |
 | Firebase / FCM send access | An agent must never be able to push to real users |
+| SMS provider (approval/reminder SMS) | Same reason: agents never get send access; only the API uses it through `ISmsSender`, and tests use a fake sender |
 | App Store Connect / Play Console | Releases are human-gated |
 | OpenRouter key in dev tools | It is a product secret that belongs to the API's secret store |

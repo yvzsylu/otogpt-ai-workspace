@@ -5,7 +5,7 @@ Automations that run **outside the app**, built with n8n. Both workflows are imp
 | Workflow | File | AI? | Purpose |
 |---|---|---|---|
 | ⭐ **Review & support triage** | [review-triage.workflow.json](review-triage.workflow.json) | ✅ LLM via OpenRouter | Every negative or risky review/support message reaches ops in minutes, with a summary and a draft reply |
-| Service right request reminders | [service-right-request-escalation.workflow.json](service-right-request-escalation.workflow.json) | – | Reminds fleet managers about pending right requests (24 h) and escalates (72 h). Part of the [first fix](../../docs/first-fix.md) |
+| Service right request reminders | [service-right-request-escalation.workflow.json](service-right-request-escalation.workflow.json) | – | Reminds fleet managers about pending right requests (24 h, by e-mail or **SMS**) and escalates (72 h). Part of the [first fix](../../docs/first-fix.md) |
 
 ## Rules all n8n workflows follow
 1. **n8n never touches Supabase or the database.** In: signed webhooks from the .NET API. Out: calls to the .NET API with a scoped service token. This respects the architecture rule "all business data flows through the .NET API".
@@ -46,7 +46,7 @@ flowchart LR
 **Effort**: about 1 day: this workflow + 1 API webhook + 1 internal endpoint + an ops queue view in the admin panel.
 
 ## 2. Service right request reminders and escalation
-Runs every hour in working hours (Mon–Fri 09–19, Europe/Istanbul). It asks the API for requests pending > 24 h and calls the API to send a **reminder** (24 h) or an **escalation to the backup approver** (72 h). The API makes each stage idempotent, so re-runs never double-send. Spec: [service right requests §4.4](../../docs/features/service-right-requests/spec.md).
+Runs every hour in working hours (Mon–Fri 09–19, Europe/Istanbul). It asks the API for requests pending > 24 h and calls the API to send a **reminder** (24 h) or an **escalation to the backup approver** (72 h). The API sends it on the approver's channel (**e-mail or SMS**, configured per company), so a fleet manager who never opens the app is still reminded by SMS. The API makes each stage idempotent, so re-runs never double-send. Spec: [service right requests §4.4](../../docs/features/service-right-requests/spec.md).
 
 ## Setup
 | n8n env var / credential | What |
