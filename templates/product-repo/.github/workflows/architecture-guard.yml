@@ -1,0 +1,15 @@
+# Copy into the mobile and admin repos. Fails the PR if client code accesses Supabase data directly
+# (auth calls are allowed). Enforces the rule "all business data flows through the .NET API".
+name: architecture-guard
+on: [pull_request]
+jobs:
+  no-direct-supabase-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Block Supabase table / RPC / storage access from clients
+        run: |
+          if grep -rnE "supabase[^;]*\.(from|rpc)\(|\.storage\.from\(" lib src 2>/dev/null; then
+            echo "::error::Direct Supabase data access found. Use the .NET API (see AGENTS.md §2)."
+            exit 1
+          fi

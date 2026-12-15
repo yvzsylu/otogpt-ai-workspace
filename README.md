@@ -55,6 +55,7 @@ docs/ai/                       orchestration · tools (MCP) · guardrails
 .mcp.json, .vscode/mcp.json    MCP servers (GitHub, Supabase read-only dev, Sentry, SonarQube, Dart, Context7)
 automations/n8n/               importable n8n workflows (AI review triage, right-request escalation)
 scripts/, Makefile             setup · doctor · check (secret scan, links, hook tests)
+templates/product-repo/        AGENTS.md pointer + architecture-guard CI to copy into product repos
 repos/                         product repos are cloned here (git-ignored)
 ```
 
@@ -71,5 +72,8 @@ Humans approve the spec, the contract, migrations, anything that messages real u
 ## Not done yet / next steps
 - Product repo folder names in `docs/architecture/backend-dotnet.md` and `admin-react.md` are **assumed** standard structures. Task T01 verifies them against the real repos. (The Flutter structure was observed in the live build.)
 - The CODEOWNERS teams are placeholders.
-- Each product repo still needs a short `AGENTS.md` pointer and the CI grep rule from guardrails §6.
+- The product repos still need the pointer `AGENTS.md` and the `architecture-guard` CI. Both are ready in [templates/product-repo/](templates/product-repo/); copying them needs access to those repos.
+- SonarQube quality gate and Sentry wiring are described (guardrails §4, tools.md) but not configured, because this repo has no product code to scan.
+- The n8n workflows were built against n8n's export format but not run against a live API (the internal endpoints are tasks R07 and a backend task in the n8n README).
+- Loom walkthrough: not recorded.
 - Open questions for the backend team are listed in spec §9 (stored km, job scheduler, İYS classification).
