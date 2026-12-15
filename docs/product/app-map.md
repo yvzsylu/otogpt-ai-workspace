@@ -2,7 +2,7 @@
 
 Screens and main user flows of the live app (iOS 10.3.1), **walked through with the B2B demo account** (a fleet driver with one assigned test vehicle) on 15 Dec 2026.
 ✔ = seen in the demo walkthrough. ○ = known from the public build's screen names, not reached with the demo account (e.g. station mode, or screens behind a service right).
-Code locations (`lib/...`) come from the module names in the public build and tell agents where to work. Screenshots are not committed: they contain demo account data.
+UI labels are quoted in Turkish exactly as on screen (in quotes, italics or `code`), with English glosses. Code locations (`lib/...`) come from the module names in the public build and tell agents where to work. Screenshots are not committed: they contain demo account data.
 
 ## 1. Navigation
 
@@ -13,7 +13,7 @@ flowchart TD
 
   subgraph Tabs["Bottom navigation"]
     HOME[Ana Sayfa · Home]
-    VEH[Araçlarım · My vehicle]
+    VEH[My vehicle]
     QR((QR Kod))
     MAP[Harita · Map]
     PROF[Profil]
@@ -27,7 +27,7 @@ flowchart TD
   SVC --> UTTS[UTTS: nearby installation points]
   HOME --> AI[AI assistant 🤖]
   HOME --> NOTIF[Notifications 🔔]
-  HOME --> RIGHTS[Tüm haklarım · All my rights]
+  HOME --> RIGHTS[All my rights]
   MAINT -->|no right| DEAD[["Sheet: Bakım hakkınız tanımlı değil<br/>Tamam / Haklarımı gör"]]
   MAINT -->|right exists| REQ[Maintenance request]
   TIRE --> SD[Station detail] --> GO[Go now / appointment]
@@ -41,23 +41,23 @@ flowchart TD
 |---|---|---|
 | Header | Initials avatar, "İyi günler, <name>", **plate · make model**, AI assistant button 🤖, notification bell | `pages/home/home_header.dart`, `widgets/initials_avatar.dart`, `widgets/notification_bell.dart` |
 | Hero card | Changes with the selected service, and the hero colour changes per service (green = maintenance, red = tire, blue = insurance, orange = UTTS). Shows the **service right status**, e.g. "Lastik hakkınız: **Tanımlı değil**. Filo yöneticinizden talep edebilirsiniz." + "Tüm haklarım ›" | `pages/home_page.dart`, `pages/home/*` |
-| Service switcher "Hizmetlerimiz" | Yıkama · Lastik · Bakım · Sigorta · UTTS | `config/service_categories.dart` |
+| Service switcher "Hizmetlerimiz" | `Yıkama` wash · `Lastik` tire · `Bakım` maintenance · `Sigorta` insurance · `UTTS` | `config/service_categories.dart` |
 | Below the switcher | Service-specific content (see the tabs below) + "Fırsatlar" (offers, announcements) | `pages/home/home_offers.dart` |
 
 | Service tab | Content | ✔ |
 |---|---|---|
 | **Lastik** (tire) | Right status; "Yakındaki lastikçiler" with filters *Yakınlık / Puan / Şu an açık*, "Haritada gör ›". Without a right the list is replaced by "Bu kategoride hizmet hakkınız bulunmuyor." | ✔ |
-| **Bakım** (maintenance) | Right status; "Bakım hizmetleri": *Periyodik bakım, Yağ ve filtre, Klima bakımı, Arıza tespiti*; "Nasıl çalışır?": 1) leave your request (what and when), 2) **OtoGPT tells you the nearest partner service and time**, 3) drop off the car, and the job is deducted from the maintenance right. CTA **"Bakım talebi oluştur"** | ✔ |
-| Bakım → *Bakım talebi oluştur* without a right | Bottom sheet "Bakım hakkınız tanımlı değil. Bakım hizmetini kullanabilmek için filo yöneticinizin size bakım hakkı tanımlaması gerekiyor…" with **Tamam** / **Haklarımı gör** | ✔ |
-| **Sigorta** (insurance) | "Poliçeleriniz": Kasko / Trafik (*Kayıtlı değil*), **Teklif al**; "Poliçelerim" empty state: "Kasko ve trafik poliçenizi ekleyin, **bitişine kaç gün kaldığını** burada görün." + **Poliçe ekle**; "Kampanyalı Teklifler" | ✔ |
+| `Bakım` (maintenance) | Right status; "Bakım hizmetleri": *Periyodik bakım, Yağ ve filtre, Klima bakımı, Arıza tespiti*; "Nasıl çalışır?": 1) leave your request (what and when), 2) **OtoGPT tells you the nearest partner service and time**, 3) drop off the car, and the job is deducted from the maintenance right. CTA **"Bakım talebi oluştur"** | ✔ |
+| Maintenance → *Bakım talebi oluştur* without a right | Bottom sheet "Bakım hakkınız tanımlı değil. Bakım hizmetini kullanabilmek için filo yöneticinizin size bakım hakkı tanımlaması gerekiyor…" with **Tamam** / **Haklarımı gör** | ✔ |
+| `Sigorta` (insurance) | "Poliçeleriniz" (your policies): motor / traffic insurance (*Kayıtlı değil*, not registered), **Teklif al**; "Poliçelerim" empty state: "Kasko ve trafik poliçenizi ekleyin, **bitişine kaç gün kaldığını** burada görün." + **Poliçe ekle**; "Kampanyalı Teklifler" | ✔ |
 | **UTTS** | "UTTS Montajı"; "Yakındaki montaj noktaları" (*Yakınlık / Puan*), cards with distance and **"Montaj için arayın"** (call to install) | ✔ |
-| **Yıkama** (wash) | Wash right + nearby wash stations (same pattern as tire) | ○ |
+| `Yıkama` (wash) | Wash right + nearby wash stations (same pattern as tire) | ○ |
 
 ### Other screens
 | Screen | What it does | Code | ✔ |
 |---|---|---|---|
-| **Araçlarım** (My vehicle) | "Size tanımlı aracın bilgileri": plate card, make/model; **Araç bilgileri: Kilometre (Kayıtlı değil), Şasi No (Kayıtlı değil), Araç sınıfı (Binek)**; note "Bu bilgiler filonuzdan gelir. Eksik ya da yanlışsa filo yöneticinize bildirin."; "Lastik Durumu: lastik durumu ve basınç takibi" (**Yakında**, coming soon) | `pages/vehicles_page.dart` | ✔ |
-| Bottom navigation | Ana Sayfa · Araçlarım · **QR Kod** (centre) · Harita · Profil | `widgets/bottom_nav_bar.dart` | ✔ |
+| `Araçlarım` (My vehicle) | "Size tanımlı aracın bilgileri": plate card, make/model; **vehicle info: `Kilometre` km (*not registered*), `Şasi No` chassis no. (*not registered*), `Araç sınıfı` class (passenger car)**; note "Bu bilgiler filonuzdan gelir. Eksik ya da yanlışsa filo yöneticinize bildirin."; "Lastik Durumu: lastik durumu ve basınç takibi" (**Yakında**, coming soon) | `pages/vehicles_page.dart` | ✔ |
+| Bottom navigation | Home · My vehicle · **QR code** (centre) · Map · Profile | `widgets/bottom_nav_bar.dart` | ✔ |
 | QR code | QR that the station scans to deliver a service | `pages/qr_code_page.dart`, `pages/qr/*` | ○ |
 | Map | Stations on a map with a category filter | `pages/map_page.dart`, `pages/map/*` | ○ |
 | Station detail / appointment | Services, hours, media, reviews, book / go now | `pages/station_detail_page.dart`, `widgets/appointment_sheet.dart` | ○ |
@@ -73,7 +73,7 @@ flowchart TD
 Login (plate + password) → Home → pick the service → right status shown in the hero → nearby stations (filter by distance, rating, open now) → station detail → go / book → at the station: QR code → the station scans it → the right is deducted.
 
 **F2: B2B maintenance request** ✔
-Home → Bakım → choose the type (periodic, oil and filter, A/C, diagnosis) → **Bakım talebi oluştur** → leave the request (what + when) → OtoGPT assigns a partner service and time → drop off → deducted from the maintenance right.
+Home → Maintenance → choose the type (periodic, oil and filter, A/C, diagnosis) → *Bakım talebi oluştur* (create request) → leave the request (what + when) → OtoGPT assigns a partner service and time → drop off → deducted from the maintenance right.
 *Without a right:* the sheet says the fleet manager must define one → **dead end** (see [first-fix.md](../first-fix.md)).
 
 **F3: Insurance** ✔
@@ -88,9 +88,9 @@ PIN → dashboard → QR scanner or plate payment → confirmation → result �
 ## 4. Where maintenance reminders plug in
 | Touchpoint | Existing piece to reuse |
 |---|---|
-| Home hero card per service (Bakım / Lastik / Sigorta) | `pages/home/home_maintenance_content.dart`: show "Next: periodic maintenance in ~800 km" under the right status |
-| Km source | **Araçlarım already has a "Kilometre" field** (empty for the demo vehicle). B2B: the value comes from the fleet; B2C: the user enters it |
-| Maintenance / oil action | The existing **Bakım talebi oluştur** flow, pre-selecting *Periyodik bakım* or *Yağ ve filtre* |
+| Home hero card per service (maintenance / tire / insurance) | `pages/home/home_maintenance_content.dart`: show "Next: periodic maintenance in ~800 km" under the right status |
+| Km source | **My vehicle already has a km (`Kilometre`) field** (empty for the demo vehicle). B2B: the value comes from the fleet; B2C: the user enters it |
+| Maintenance / oil action | The existing *Bakım talebi oluştur* (create maintenance request) flow, pre-selecting *Periyodik bakım* or *Yağ ve filtre* |
 | Tire action | The Lastik tab (nearby tire shops), seasonal |
 | Insurance action | Sigorta → *Teklif al*; expiry from *Poliçe ekle* (already promises "days until expiry") |
 | B2B without a right | → the **service right request** flow ([spec](../features/service-right-requests/spec.md)) |
