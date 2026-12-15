@@ -3,6 +3,8 @@
 The workspace where OtoGPT features go **from idea to production with AI agents**, quickly and safely.
 It holds the handbook AI tools read, the product and architecture context, feature specs and contracts, the agent workflow and the guardrails. The first feature ready to build is **maintenance reminders** (bakım hatırlatmaları).
 
+🎥 **3-minute walkthrough (Loom):** https://www.loom.com/share/c7a26de12aaf47f79fa384164ce6f985
+
 > Product code lives in the OtoGPT product repos (Flutter app, .NET API, React admin). `make setup` clones them into `repos/`. Everything here also works without them.
 
 ## Start in 5 minutes
@@ -40,6 +42,7 @@ Other tools: open `docs/features/maintenance-reminders/tasks.md` and paste the t
 | 9 | The first thing I would fix | [docs/first-fix.md](docs/first-fix.md) |
 | – | Decisions | [docs/architecture/decisions](docs/architecture/decisions/) |
 | – | How this repo was built | [docs/worklog.md](docs/worklog.md) |
+| Extra | Screen recording: the setup + the proposed feature | [Loom walkthrough](https://www.loom.com/share/c7a26de12aaf47f79fa384164ce6f985) |
 | – | **Brief compliance check** (every requirement, automated) | `make verify` → [scripts/verify-brief.py](scripts/verify-brief.py) |
 | Extra | Own feature spec: service right requests (from the demo) | [docs/features/service-right-requests/spec.md](docs/features/service-right-requests/spec.md) |
 | Extra | Automation (n8n): AI review triage + right-request escalation, **importable workflows** | [automations/n8n/](automations/n8n/README.md) |
@@ -85,5 +88,4 @@ Humans approve the spec, the contract, migrations, anything that messages real u
 - The product repos still need the pointer `AGENTS.md` and the `architecture-guard` CI. Both are ready in [templates/product-repo/](templates/product-repo/); copying them needs access to those repos.
 - SonarQube quality gate and Sentry wiring are described (guardrails §4, tools.md) but not configured, because this repo has no product code to scan.
 - The n8n workflows were built against n8n's export format but not run against a live API (the internal endpoints are tasks R07 and a backend task in the n8n README).
-- Loom walkthrough: not recorded.
 - Open questions for the backend team are listed in spec §9 (stored km, job scheduler, İYS classification).

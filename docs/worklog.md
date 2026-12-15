@@ -15,6 +15,7 @@ The brief says the way to the result matters as much as the result, so this is t
 | 15:48 | n8n: importable AI review-triage workflow + right-request escalation workflow | Claude Code, my design |
 | 15:50 | **Readiness check**: a fresh clone + a new AI session planned T02 correctly with no explanation | Claude Code |
 | 15:55–15:58 | Compiling .NET 9 Clean Architecture sandbox + CI job (ADR 0004) | Claude Code |
+| 16:10–16:30 | Brief compliance check (`make verify`) on a fresh clone; Loom walkthrough recorded | me + Claude Code |
 | 15:59–16:04 | **Test task T02** through the full loop: red tests → green → reviewer CHANGES REQUESTED → fixes (100% branch coverage) → reviewer APPROVE → PR #2 with green CI | Claude Code (agents), me (gate) |
 
 ## How I used AI
