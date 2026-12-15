@@ -19,6 +19,8 @@ Then in Claude Code:
 ```
 Other tools: open `docs/features/maintenance-reminders/tasks.md` and paste the task's "Prompt" line.
 
+✅ **Tested**: a fresh clone plus a brand-new AI session, with no explanation, produced a correct tests-first plan for T02. See [docs/ai/readiness-check.md](docs/ai/readiness-check.md) (re-run with `make readiness`). On the first run, accept Claude Code's *trust this folder* prompt.
+
 **Requirements**: git, GitHub CLI. Per task: .NET 9 SDK + Docker (API), Flutter (mobile), Node 22 (admin). Check with `make doctor`.
 
 ## What is where
