@@ -1,0 +1,138 @@
+{
+  "name": "OtoGPT – Service right request reminders & escalation",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9-19 * * 1-5"
+            }
+          ]
+        }
+      },
+      "name": "Every hour (working hours)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.OTOGPT_API_URL }}/v1/internal/service-right-requests",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "status",
+              "value": "pending"
+            },
+            {
+              "name": "olderThanHours",
+              "value": "24"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Get pending requests (API)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "OtoGPT API (n8n service token)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Decide the reminder stage per pending request. The API sends the e-mail/push itself\n// (it owns the manager's contact data and the idempotency); n8n only orchestrates.\nconst now = Date.now();\nreturn $input.all().map(i => {\n  const ageH = (now - new Date(i.json.createdAt).getTime()) / 36e5;\n  const stage = ageH >= 72 ? 'escalate_backup_approver' : ageH >= 24 ? 'remind_manager' : null;\n  return { json: { requestId: i.json.id, companyId: i.json.companyId, ageHours: Math.round(ageH), stage } };\n}).filter(i => i.json.stage);"
+      },
+      "name": "Pick stage",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.OTOGPT_API_URL }}/v1/internal/service-right-requests/{{ $json.requestId }}/reminders",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ stage: $json.stage }) }}",
+        "options": {}
+      },
+      "name": "Trigger reminder (API, idempotent)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "OtoGPT API (n8n service token)"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every hour (working hours)": {
+      "main": [
+        [
+          {
+            "node": "Get pending requests (API)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get pending requests (API)": {
+      "main": [
+        [
+          {
+            "node": "Pick stage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick stage": {
+      "main": [
+        [
+          {
+            "node": "Trigger reminder (API, idempotent)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Istanbul"
+  },
+  "pinData": {},
+  "active": false,
+  "tags": []
+}

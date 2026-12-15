@@ -36,7 +36,8 @@ Other tools: open `docs/features/maintenance-reminders/tasks.md` and paste the t
 | 9 | The first thing I would fix | [docs/first-fix.md](docs/first-fix.md) |
 | – | Decisions | [docs/architecture/decisions](docs/architecture/decisions/) |
 | – | How this repo was built | [docs/worklog.md](docs/worklog.md) |
-| Extra | Automation idea (n8n) | [docs/extras/automation-n8n-review-triage.md](docs/extras/automation-n8n-review-triage.md) |
+| Extra | Own feature spec: service right requests (from the demo) | [docs/features/service-right-requests/spec.md](docs/features/service-right-requests/spec.md) |
+| Extra | Automation (n8n): AI review triage + right-request escalation, **importable workflows** | [automations/n8n/](automations/n8n/README.md) |
 
 ## Layout
 

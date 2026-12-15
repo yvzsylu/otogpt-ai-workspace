@@ -16,7 +16,8 @@ fi
 echo "2/4 JSON config"
 python3 - <<'PY' || fail=1
 import json, sys
-for f in [".mcp.json", ".vscode/mcp.json", ".claude/settings.json", ".gemini/settings.json"]:
+import glob
+for f in [".mcp.json", ".vscode/mcp.json", ".claude/settings.json", ".gemini/settings.json"] + glob.glob("automations/n8n/*.json"):
     json.load(open(f))
 print("  ✓ JSON valid")
 PY
