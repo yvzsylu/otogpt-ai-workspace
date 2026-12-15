@@ -19,6 +19,8 @@ Then in Claude Code:
 ```
 Other tools: open `docs/features/maintenance-reminders/tasks.md` and paste the task's "Prompt" line.
 
+✅ **Workflow test run**: task T02 went through tests-first → implement → independent reviewer (CHANGES REQUESTED → fixed → APPROVE) → PR with green CI: [docs/ai/test-run-T02.md](docs/ai/test-run-T02.md), [PR #2](https://github.com/yvzsylu/otogpt-ai-workspace/pull/2).
+
 ✅ **Tested**: a fresh clone plus a brand-new AI session, with no explanation, produced a correct tests-first plan for T02. See [docs/ai/readiness-check.md](docs/ai/readiness-check.md) (re-run with `make readiness`). On the first run, accept Claude Code's *trust this folder* prompt.
 
 **Requirements**: git, GitHub CLI. Per task: .NET 9 SDK + Docker (API), Flutter (mobile), Node 22 (admin). Check with `make doctor`.
