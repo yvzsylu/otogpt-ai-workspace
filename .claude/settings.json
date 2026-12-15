@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "enableAllProjectMcpServers": false,
+  "permissions": {
+    "allow": [
+      "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)", "Bash(git checkout -b:*)",
+      "Bash(git add:*)", "Bash(git commit:*)",
+      "Bash(dotnet build:*)", "Bash(dotnet test:*)", "Bash(dotnet format:*)",
+      "Bash(flutter analyze:*)", "Bash(flutter test:*)", "Bash(flutter pub get:*)", "Bash(dart format:*)",
+      "Bash(npm run lint:*)", "Bash(npm run typecheck:*)", "Bash(npm test:*)",
+      "Bash(make check)", "Bash(make doctor)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(dotnet ef migrations add:*)",
+      "Bash(dotnet add package:*)", "Bash(flutter pub add:*)", "Bash(npm install:*)",
+      "Bash(gh pr create:*)"
+    ],
+    "deny": [
+      "Read(./.env)", "Read(./.env.*)", "Read(**/.env)", "Read(**/.env.*)",
+      "Read(**/appsettings.*.local.json)", "Read(**/*.keystore)", "Read(**/*.jks)", "Read(**/*.p12)",
+      "Read(**/google-services.json)", "Read(**/GoogleService-Info.plist)",
+      "Bash(dotnet ef database update:*)",
+      "Bash(supabase db push:*)", "Bash(supabase db reset:*)", "Bash(supabase link:*)",
+      "Bash(git push --force:*)", "Bash(git push -f:*)", "Bash(gh pr merge:*)",
+      "Bash(firebase deploy:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [{ "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard-bash.sh" }]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [{ "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard-secrets.sh" }]
+      }
+    ]
+  }
+}
