@@ -8,7 +8,8 @@ How to run a task: `/start-task <ID>` in Claude Code, or paste the "Prompt" line
 | ID | Task | Repo | Agent | Depends on | Gate | Status |
 |---|---|---|---|---|---|---|
 | T01 | Confirm the contract and data model against the real API | workspace + api (read) | planner | – | 🧑 | todo |
-| T02 | Domain: reminder entities + due calculator (pure) | api (or `sandbox/otogpt-api`) | backend-dev | T01 | – | todo |
+| T02 | Domain: reminder entities + due calculator (pure) | api (or `sandbox/otogpt-api`) | backend-dev | T01 | – | **done in sandbox** (PR: feat/maint-rem-T02-due-calculator); port to api + `VehicleReminder`/lead-km → T02b |
+| T02b | `VehicleReminder` entity, `LeadKm`, port sandbox code to api; reviewer minors (km-only without service km, tz fallback test) | api | backend-dev | T02 | – | todo |
 | T03 | Persistence: EF Core configuration + migration | api | backend-dev | T02 | 🧑 migration | todo |
 | T04 | Application: commands and queries + validators + auth | api | backend-dev | T03 | – | todo |
 | T05 | API endpoints + contract and integration tests | api | backend-dev | T04 | – | todo |
@@ -38,6 +39,8 @@ T02–T07 (backend) and T08 (admin) can run **in parallel** with T09–T11 (mobi
 - **Do**: in `OtoGPT.Domain`, add `ReminderType`, `ReminderStatus`, `ReminderRule` (value object: interval km/months, lead times, season window), `VehicleReminder`, `OdometerReading`, and a `DueCalculator` that returns `{ dueDate, dueKm, status, trigger: Km|Date|Season }` for a given `now`. Add a km-per-day estimator.
 - **Tests first** (`OtoGPT.Domain.Tests`): AC-1, AC-2, AC-3, AC-4, plus edge cases: no readings, decreasing km (rejected), a leap year, the season boundaries 15 Nov and 1 Apr, the time zone at midnight.
 - **Acceptance**: 100% branch coverage of `DueCalculator`; no `DateTime.Now`.
+
+**Sandbox run (15 Dec 2026)**: `DueCalculator`, `KmPerDayEstimator`, `TurkeyClock` + 28 tests, 100% line/branch coverage of `DueCalculator`. The reviewer agent's first verdict was CHANGES REQUESTED (missing branch tests, older-reading bug, tz fallback); all fixed. **Deferred to T02b**: `VehicleReminder` entity, km-based lead time (`LeadKm`), and porting to `repos/otogpt-api`.
 
 ## T03: Persistence: EF Core configuration + migration 🧑
 - **Do**: `IEntityTypeConfiguration` for the new entities; tables `vehicle_reminders`, `odometer_readings`, `reminder_rules`, `reminder_notifications` (with a unique index on `idempotency_key`). Seed default rules. One migration: `AddMaintenanceReminders`.
