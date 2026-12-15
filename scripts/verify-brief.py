@@ -137,7 +137,8 @@ check("Success", "Architecture fit: compiling .NET 9 Clean Architecture skeleton
 check("Extras", "Own proposed feature spec (same format)", exists("docs/features/service-right-requests/spec.md"), "service-right-requests/spec.md", required=False)
 n8n = [f for f in os.listdir(os.path.join(ROOT, "automations/n8n")) if f.endswith(".json")] if exists("automations/n8n") else []
 check("Extras", "Automation idea (n8n), half-page design", exists("automations/n8n/README.md") and len(n8n) >= 1, f"README + {len(n8n)} importable workflows", required=False)
-check("Extras", "Screen recording (Loom) link in README", re.search(r"loom\.com", readme, re.I), "not recorded", required=False)
+loom = re.search(r"https://www\.loom\.com/\S+?(?=[)\s])", readme)
+check("Extras", "Screen recording (Loom) link in README", loom, loom.group(0) if loom else "not recorded", required=False)
 
 # ---------- Report ----------
 group = None
