@@ -1,9 +1,21 @@
+# secrets
 .env
 .env.*
 !.env.example
+*.pem
+*.p12
+*.jks
+*.keystore
+google-services.json
+GoogleService-Info.plist
+appsettings.*.local.json
+
+# cloned product repos (see make setup)
+repos/*
+!repos/README.md
+
+# local tool state
+.claude/settings.local.json
+.mcp.local.json
 node_modules/
-.venv/
-__pycache__/
-build/
-.dart_tool/
 .DS_Store

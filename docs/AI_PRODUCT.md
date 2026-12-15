@@ -1,3 +1,0 @@
-# AI product notes
-
-TBD

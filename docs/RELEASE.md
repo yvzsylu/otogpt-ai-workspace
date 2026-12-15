@@ -1,3 +1,0 @@
-# Mobile release process
-
-TBD

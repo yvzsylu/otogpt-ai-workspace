@@ -1,0 +1,6 @@
+---
+description: OtoGPT project handbook
+alwaysApply: true
+---
+Follow AGENTS.md at the repo root (single source of truth). Feature work starts from docs/features/<feature>/tasks.md.
+Never access Supabase data directly from clients, never read .env files, never use real personal data.
