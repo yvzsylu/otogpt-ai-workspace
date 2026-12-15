@@ -1,18 +1,21 @@
 # Worklog: how this repo was built
 
-The brief asks how the result was reached, so this is the honest log. Times are Türkiye time, 15 Dec 2026.
+The brief says the way to the result matters as much as the result, so this is the honest log. Times are Türkiye time, 15 Dec 2026. The full commit history is the detailed record.
 
-| Time | What | Tool |
+| Time | What | Who / tool |
 |---|---|---|
-| before 15:00 | Prepared the machine (Claude Code, GitHub CLI, Flutter, Docker) and an empty skeleton | Claude Code |
-| before 15:00 | Inspected the **public iOS build** of OtoGPT installed on the Mac: the bundle metadata, plugin list and screen/module names. This revealed the Flutter structure (`lib/config, models, repositories, providers, pages, router`), the existing AI chat, the home maintenance card and the push route mapper. No source code; no secret values were read or stored. | Claude Code |
-| 15:00–15:20 | Read the brief, decided the repo shape (workspace repo + AGENTS.md as single source), sent questions by e-mail | me + Claude Code |
-| 15:20–15:30 | AGENTS.md handbook, product context, per-layer architecture rules | Claude Code (drafted), me (reviewed) |
-| 15:30–15:35 | Maintenance reminders: spec, contract-first OpenAPI, task breakdown, test plan | Claude Code (drafted), me (scope decisions) |
-| 15:35–15:40 | Orchestration, MCP config, guardrails, plus enforcement: permissions, hooks (tested), CI, PR template, CODEOWNERS | Claude Code |
-| 15:40– | App map and first fix from the demo walkthrough | me + Claude Code |
+| before 15:00 | Prepared the machine (Claude Code, GitHub CLI, Flutter, Docker) and an empty skeleton | me + Claude Code |
+| before 15:00 | Inspected the **public iOS build** of OtoGPT installed on the Mac (bundle metadata, plugin list, screen/module names). This revealed the Flutter structure (`lib/config, models, repositories, providers, pages, router`), the existing AI chat, the home maintenance card and the push route mapper. No source code; no secret values were read or stored. | Claude Code |
+| 15:15 | Brief received. Decided the repo shape: a workspace repo with `AGENTS.md` as the single source and contract-first specs. Sent questions by e-mail. | me |
+| 15:20–15:35 | Handbook, product context, per-layer architecture rules, the maintenance reminders spec, OpenAPI contract, tasks, test plan | Claude Code drafted, I made the scope decisions (B2C first, B2B behind a flag, deterministic v1, holdout metric) |
+| 15:30–15:40 | Orchestration, MCP config, guardrails, and their enforcement: permissions, hooks (tested), CI, PR template, CODEOWNERS, ADRs | Claude Code |
+| 15:35 | Fixed the first CI failures (contract lint, secret-scan fallback) | Claude Code |
+| 15:36–15:45 | **Demo walkthrough on the phone** (the first demo password failed; I asked for a new one). Found the no-right dead end in Tire/Maintenance → chose it as the first fix | me |
+| 15:45–15:50 | App map from the screenshots; aligned the reminders spec with the real flows (the maintenance request flow, the existing `Kilometre` field); the first-fix paragraph; the service right requests spec + tasks | me + Claude Code |
+| 15:48 | n8n: importable AI review-triage workflow + right-request escalation workflow | Claude Code, my design |
+| 15:50 | **Readiness check**: a fresh clone + a new AI session planned T02 correctly with no explanation | Claude Code |
 
 ## How I used AI
-- **Claude Code** was the primary tool: it drafted the documents and config from my decisions, and I reviewed every file. I made the decisions about scope, priorities, v1/v2 and gates.
-- I used the same rules this repo sets: small commits, no secrets, and `make check` before every push.
-- Demo account credentials never appear in this repo or in prompts.
+- **Claude Code** was the primary tool. It drafted documents, config and workflows from my decisions; I reviewed them. I made the product decisions: scope, priorities, v1 vs. later, the human gates, and the choice of the first fix from my own demo walkthrough.
+- I used the same discipline this repo asks for: small commits, `make check` before every push, CI green, no secrets.
+- The demo account credentials never appear in this repo or in prompts. Screenshots are not committed.
