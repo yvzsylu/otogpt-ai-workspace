@@ -49,6 +49,7 @@ docs/product/             ← product context, glossary, app map
 docs/architecture/        ← stack rules per layer + ADRs
 docs/features/<feature>/  ← spec.md, tasks.md, test-plan.md per feature
 docs/ai/                  ← orchestration, tools (MCP), guardrails
+evals/                    ← AI eval sets; run them on every prompt/model change
 docs/release/             ← mobile release process (versioning, staged rollout, kill switches)
 automations/n8n/          ← n8n workflows (outside the app; API-only, PII-masked)
 sandbox/otogpt-api/       ← compiling .NET 9 Clean Architecture skeleton: run domain tasks + tests without product repo access

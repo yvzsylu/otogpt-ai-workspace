@@ -41,6 +41,7 @@ Other tools: open `docs/features/maintenance-reminders/tasks.md` and paste the t
 | 8 | Guardrails | [docs/ai/guardrails.md](docs/ai/guardrails.md) · enforced by [.claude/settings.json](.claude/settings.json), [hooks](.claude/hooks/), [CI](.github/workflows/ci.yml), [PR template](.github/pull_request_template.md), [CODEOWNERS](.github/CODEOWNERS) |
 | 9 | The first thing I would fix | [docs/first-fix.md](docs/first-fix.md) |
 | – | AI in the product: where, how (tools via the API), cost, safety, evals | [docs/product/ai-strategy.md](docs/product/ai-strategy.md) |
+| – | **AI eval**: 20 labelled cases + runner + release gate for the triage prompt | [evals/review-triage/](evals/review-triage/README.md) |
 | – | Mobile release process (staged rollout, flags, kill switch) | [docs/release/mobile-release.md](docs/release/mobile-release.md) |
 | – | Decisions | [docs/architecture/decisions](docs/architecture/decisions/) |
 | – | How this repo was built | [docs/worklog.md](docs/worklog.md) |
@@ -67,6 +68,7 @@ docs/features/<feature>/       spec.md · tasks.md · test-plan.md
 docs/ai/                       orchestration · tools (MCP) · guardrails
 .claude/                       agents · skills · commands · settings.json (permissions) · hooks
 .mcp.json, .vscode/mcp.json    MCP servers (GitHub, Supabase read-only dev, Sentry, SonarQube, Dart, Context7)
+evals/                         AI eval sets + runners (gate before a prompt/model ships)
 automations/n8n/               importable n8n workflows (AI review triage, right-request escalation)
 scripts/, Makefile             setup · doctor · check (secret scan, links, hook tests)
 templates/product-repo/        AGENTS.md pointer + architecture-guard CI to copy into product repos
