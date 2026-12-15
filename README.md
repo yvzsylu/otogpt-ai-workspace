@@ -1,3 +1,70 @@
-# OtoGPT AI dev environment
+# OtoGPT AI Workspace
 
-Work in progress (2-hour case).
+The workspace where OtoGPT features go **from idea to production with AI agents**, quickly and safely.
+It holds the handbook AI tools read, the product and architecture context, feature specs and contracts, the agent workflow and the guardrails. The first feature ready to build is **maintenance reminders** (bakım hatırlatmaları).
+
+> Product code lives in the OtoGPT product repos (Flutter app, .NET API, React admin). `make setup` clones them into `repos/`. Everything here also works without them.
+
+## Start in 5 minutes
+
+```bash
+git clone https://github.com/yvzsylu/otogpt-ai-workspace.git && cd otogpt-ai-workspace
+make setup        # creates .env from .env.example, clones product repos (if URLs set), runs doctor
+claude            # or Cursor / Copilot / Codex: all of them read AGENTS.md
+```
+Then in Claude Code:
+```text
+/start-task T01   # confirm the reminders contract against the real API (read-only)
+/start-task T02   # first code task: domain + due calculator, tests first
+```
+Other tools: open `docs/features/maintenance-reminders/tasks.md` and paste the task's "Prompt" line.
+
+**Requirements**: git, GitHub CLI. Per task: .NET 9 SDK + Docker (API), Flutter (mobile), Node 22 (admin). Check with `make doctor`.
+
+## What is where
+
+| # | Brief deliverable | File |
+|---|---|---|
+| 1 | README | this file |
+| 2 | Project handbook for AI tools | [AGENTS.md](AGENTS.md) (single source) + pointers: [CLAUDE.md](CLAUDE.md), [.cursor/rules](.cursor/rules/otogpt.mdc), [.github/copilot-instructions.md](.github/copilot-instructions.md), [.gemini](.gemini/settings.json) · context: [docs/product](docs/product/context.md), [docs/architecture](docs/architecture/overview.md) |
+| 3 | App map | [docs/product/app-map.md](docs/product/app-map.md) |
+| 4 | Feature spec | [docs/features/maintenance-reminders/spec.md](docs/features/maintenance-reminders/spec.md) + [API contract](contracts/maintenance-reminders.openapi.yaml) + [test plan](docs/features/maintenance-reminders/test-plan.md) |
+| 5 | Task breakdown | [docs/features/maintenance-reminders/tasks.md](docs/features/maintenance-reminders/tasks.md) |
+| 6 | Orchestration | [docs/ai/orchestration.md](docs/ai/orchestration.md) · agents [.claude/agents](.claude/agents/) · skills [.claude/skills](.claude/skills/) · commands [.claude/commands](.claude/commands/) |
+| 7 | Tool connections (MCP) | [docs/ai/tools.md](docs/ai/tools.md) · [.mcp.json](.mcp.json) · [.vscode/mcp.json](.vscode/mcp.json) · [.env.example](.env.example) |
+| 8 | Guardrails | [docs/ai/guardrails.md](docs/ai/guardrails.md) · enforced by [.claude/settings.json](.claude/settings.json), [hooks](.claude/hooks/), [CI](.github/workflows/ci.yml), [PR template](.github/pull_request_template.md), [CODEOWNERS](.github/CODEOWNERS) |
+| 9 | The first thing I would fix | [docs/first-fix.md](docs/first-fix.md) |
+| – | Decisions | [docs/architecture/decisions](docs/architecture/decisions/) |
+| – | How this repo was built | [docs/worklog.md](docs/worklog.md) |
+
+## Layout
+
+```text
+AGENTS.md                      handbook: product, architecture rules, task loop, guardrails, glossary
+CLAUDE.md                      @AGENTS.md + Claude Code specifics
+contracts/                     OpenAPI contracts, written before code
+docs/product/                  context, app map
+docs/architecture/             overview + .NET / Flutter / React rules + ADRs
+docs/features/<feature>/       spec.md · tasks.md · test-plan.md
+docs/ai/                       orchestration · tools (MCP) · guardrails
+.claude/                       agents · skills · commands · settings.json (permissions) · hooks
+.mcp.json, .vscode/mcp.json    MCP servers (GitHub, Supabase read-only dev, Sentry, SonarQube, Dart, Context7)
+scripts/, Makefile             setup · doctor · check (secret scan, links, hook tests)
+repos/                         product repos are cloned here (git-ignored)
+```
+
+## How it works in one picture
+**Spec → contract → tasks → (plan → failing tests → implement → independent review) per task → PR → human merge → staged release → metrics.**
+Humans approve the spec, the contract, migrations, anything that messages real users, every merge and every rollout step. Details: [orchestration](docs/ai/orchestration.md).
+
+## Key decisions
+- **One handbook for every AI tool** (`AGENTS.md`), so there is no vendor lock-in ([ADR 0002](docs/architecture/decisions/0002-agents-md-single-source.md)).
+- **A workspace repo next to the product repos**, so one place plans cross-repo features ([ADR 0001](docs/architecture/decisions/0001-ai-workspace-repo.md)).
+- **Reminders are deterministic and computed in the .NET API.** No LLM in the critical path; the AI assistant explains reminders in v2 ([ADR 0003](docs/architecture/decisions/0003-deterministic-reminders.md)).
+- **Guardrails are enforced, not only written down**: permission deny-lists, pre-tool hooks, secret scanning in CI, CODEOWNERS and human gates.
+
+## Not done yet / next steps
+- Product repo folder names in `docs/architecture/backend-dotnet.md` and `admin-react.md` are **assumed** standard structures. Task T01 verifies them against the real repos. (The Flutter structure was observed in the live build.)
+- The CODEOWNERS teams are placeholders.
+- Each product repo still needs a short `AGENTS.md` pointer and the CI grep rule from guardrails §6.
+- Open questions for the backend team are listed in spec §9 (stored km, job scheduler, İYS classification).
