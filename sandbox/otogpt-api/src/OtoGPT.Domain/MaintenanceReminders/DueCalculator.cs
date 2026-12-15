@@ -17,18 +17,19 @@ public static class DueCalculator
 
         DateOnly? dateLimit = rule.IntervalMonths is { } months ? lastDoneDate.AddMonths(months) : null;
 
-        // The newest known km: the newest reading, or the km at the last service.
-        var latest = readings.OrderBy(r => r.Date).LastOrDefault()
-                     ?? (lastDoneKm is { } km ? new OdometerReading(lastDoneDate, km) : null);
+        // All known km points: the readings plus the km at the last service (review finding: use whichever is newest).
+        var points = readings.ToList();
+        if (lastDoneKm is { } km && !points.Any(p => p.Date == lastDoneDate)) points.Add(new OdometerReading(lastDoneDate, km));
+        var latest = points.OrderBy(r => r.Date).LastOrDefault();
 
         int? dueKm = lastDoneKm is { } doneKm && rule.IntervalKm is { } intervalKm ? doneKm + intervalKm : null;
         DateOnly? kmLimit = null;
         if (dueKm is { } target && latest is not null)
         {
             var remaining = target - latest.Km;
-            var (kmPerDay, _) = KmPerDayEstimator.Estimate(readings);
-            if (remaining <= 0) kmLimit = latest.Date;
-            else if (kmPerDay > 0) kmLimit = latest.Date.AddDays((int)Math.Ceiling(remaining / kmPerDay));
+            var (kmPerDay, _) = KmPerDayEstimator.Estimate(points);
+            if (kmPerDay <= 0) kmPerDay = KmPerDayEstimator.DefaultKmPerDay; // car not moving: stay conservative, never "never"
+            kmLimit = remaining <= 0 ? latest.Date : latest.Date.AddDays((int)Math.Ceiling(remaining / kmPerDay));
         }
 
         var kmWins = kmLimit is { } k && (dateLimit is null || k < dateLimit.Value);

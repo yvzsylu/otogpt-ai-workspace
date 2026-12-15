@@ -99,6 +99,7 @@ public class DueCalculatorTests
     [InlineData(2026, 11, 30, 2026, 11, 29, ReminderStatus.Overdue)]
     [InlineData(2027, 1, 10, 2026, 11, 29, ReminderStatus.Overdue)]  // winter crosses the year
     [InlineData(2027, 4, 1, 2027, 4, 15, ReminderStatus.Due)]        // summer starts
+    [InlineData(2027, 3, 31, 2026, 11, 29, ReminderStatus.Overdue)]  // last day of winter
     public void Season_windows_and_year_boundary(int y, int m, int d, int dy, int dm, int dd, ReminderStatus expected)
     {
         var r = DueCalculator.ForSeason(D(y, m, d));
@@ -106,5 +107,59 @@ public class DueCalculatorTests
         Assert.Equal(D(dy, dm, dd), r.DueDate);
         Assert.Equal(expected, r.Status);
         Assert.Equal(DueTrigger.Season, r.Trigger);
+    }
+
+    // Branch coverage (review finding).
+    private static readonly ReminderRule KmOnly = new(ReminderType.OilChange, IntervalKm: 10_000, IntervalMonths: null, LeadDays: 14);
+
+    [Fact]
+    public void Rule_without_any_interval_is_rejected()
+    {
+        var bad = new ReminderRule(ReminderType.OilChange, null, null, 14);
+        Assert.Throws<ArgumentException>(() => DueCalculator.ForInterval(bad, D(2026, 1, 1), 10_000, [], D(2026, 2, 1)));
+    }
+
+    [Fact]
+    public void Km_only_rule_without_any_km_is_rejected()
+    {
+        Assert.Throws<ArgumentException>(() => DueCalculator.ForInterval(KmOnly, D(2026, 1, 1), null, [], D(2026, 2, 1)));
+    }
+
+    [Fact]
+    public void Already_past_the_due_km_is_due_on_the_reading_date_and_overdue_after()
+    {
+        OdometerReading[] readings = [new(D(2026, 5, 1), 21_000)]; // last oil change at 10,000 → due at 20,000
+
+        var r = DueCalculator.ForInterval(KmOnly, D(2026, 1, 1), 10_000, readings, today: D(2026, 5, 2));
+
+        Assert.Equal(D(2026, 5, 1), r.DueDate);
+        Assert.Equal(DueTrigger.Km, r.Trigger);
+        Assert.Equal(ReminderStatus.Overdue, r.Status);
+    }
+
+    [Fact]
+    public void A_car_that_did_not_move_uses_the_default_rate_instead_of_never()
+    {
+        OdometerReading[] readings = [new(D(2026, 1, 1), 10_000), new(D(2026, 2, 1), 10_000)];
+
+        var r = DueCalculator.ForInterval(KmOnly, D(2026, 1, 1), 10_000, readings, today: D(2026, 2, 2));
+
+        Assert.Equal(D(2026, 2, 1).AddDays(250), r.DueDate); // 10,000 km left / 40 km/day
+        Assert.True(r.IsEstimate);
+    }
+
+    [Fact]
+    public void A_reading_older_than_the_last_service_does_not_hide_the_service_km()
+    {
+        OdometerReading[] readings = [new(D(2025, 6, 1), 40_000)]; // before the service on 2026-01-10 at 50,000
+
+        var r = DueCalculator.ForInterval(Periodic, D(2026, 1, 10), 50_000, readings, today: D(2026, 3, 1));
+
+        // The service point is the newest km (50,000) and also feeds the rate: 10,000 km / 223 days ≈ 44.8 km/day
+        // → 15,000 km left → 335 days → 2026-12-11, earlier than the 12-month limit.
+        Assert.Equal(D(2026, 12, 11), r.DueDate);
+        Assert.Equal(DueTrigger.Km, r.Trigger);
+        Assert.Equal(65_000, r.DueKm);
+        Assert.False(r.NeedsOdometerUpdate);
     }
 }
