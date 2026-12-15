@@ -40,6 +40,7 @@ Other tools: open `docs/features/maintenance-reminders/tasks.md` and paste the t
 | 7 | Tool connections (MCP) | [docs/ai/tools.md](docs/ai/tools.md) · [.mcp.json](.mcp.json) · [.vscode/mcp.json](.vscode/mcp.json) · [.env.example](.env.example) |
 | 8 | Guardrails | [docs/ai/guardrails.md](docs/ai/guardrails.md) · enforced by [.claude/settings.json](.claude/settings.json), [hooks](.claude/hooks/), [CI](.github/workflows/ci.yml), [PR template](.github/pull_request_template.md), [CODEOWNERS](.github/CODEOWNERS) |
 | 9 | The first thing I would fix | [docs/first-fix.md](docs/first-fix.md) |
+| – | Mobile release process (staged rollout, flags, kill switch) | [docs/release/mobile-release.md](docs/release/mobile-release.md) |
 | – | Decisions | [docs/architecture/decisions](docs/architecture/decisions/) |
 | – | How this repo was built | [docs/worklog.md](docs/worklog.md) |
 | Extra | Screen recording: the setup + the proposed feature | [Loom walkthrough](https://www.loom.com/share/c7a26de12aaf47f79fa384164ce6f985) |

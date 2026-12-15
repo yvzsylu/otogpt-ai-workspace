@@ -2,7 +2,7 @@
 description: Prepare release notes and a rollout checklist for the mobile app
 argument-hint: <version>
 ---
-Prepare release $ARGUMENTS of the mobile app.
+Prepare release $ARGUMENTS of the mobile app, following docs/release/mobile-release.md.
 
 1. List merged PRs since the last tag (GitHub MCP) and group them: features, fixes, internal.
 2. Draft store release notes in **Turkish and English** (user language, max 500 characters each, no internal jargon).
