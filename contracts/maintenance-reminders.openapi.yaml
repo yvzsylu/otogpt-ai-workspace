@@ -1,0 +1,264 @@
+openapi: 3.1.0
+info:
+  title: OtoGPT API - Maintenance reminders
+  version: 0.1.0-draft
+  description: |
+    Contract-first draft for the maintenance reminders feature.
+    Spec: docs/features/maintenance-reminders/spec.md. Confirmed against the real API in task T01.
+    All endpoints require a Supabase JWT (validated by the .NET API). Example data is fake.
+servers:
+  - url: https://api.dev.example.invalid
+    description: placeholder, set from env
+security:
+  - bearerAuth: []
+tags:
+  - name: Reminders
+  - name: Admin
+paths:
+  /v1/me/reminders:
+    get:
+      tags: [Reminders]
+      operationId: getMyReminders
+      summary: Due and overdue reminders across the user's vehicles (home card)
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: array
+            items: { $ref: '#/components/schemas/ReminderStatus' }
+          style: form
+          explode: false
+          example: [due, overdue]
+      responses:
+        '200':
+          description: Sorted by urgency (overdue first, then the nearest due)
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Reminder' }
+        '401': { $ref: '#/components/responses/Problem' }
+  /v1/vehicles/{vehicleId}/reminders:
+    get:
+      tags: [Reminders]
+      operationId: getVehicleReminders
+      parameters: [ { $ref: '#/components/parameters/VehicleId' } ]
+      responses:
+        '200':
+          description: All reminder types for the vehicle
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VehicleReminders' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /v1/vehicles/{vehicleId}/reminder-settings:
+    put:
+      tags: [Reminders]
+      operationId: updateReminderSettings
+      parameters: [ { $ref: '#/components/parameters/VehicleId' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ReminderSettings' }
+      responses:
+        '200':
+          description: Updated, statuses recalculated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VehicleReminders' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /v1/vehicles/{vehicleId}/odometer-readings:
+    post:
+      tags: [Reminders]
+      operationId: addOdometerReading
+      parameters: [ { $ref: '#/components/parameters/VehicleId' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [km]
+              properties:
+                km: { type: integer, minimum: 0, maximum: 2000000, example: 64200 }
+                recordedAt: { type: string, format: date, example: '2026-12-15' }
+      responses:
+        '201': { description: Stored }
+        '400': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /v1/reminders/{reminderId}/complete:
+    post:
+      tags: [Reminders]
+      operationId: completeReminder
+      parameters: [ { $ref: '#/components/parameters/ReminderId' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [completedAt]
+              properties:
+                completedAt: { type: string, format: date, example: '2026-12-10' }
+                odometerKm: { type: integer, minimum: 0, example: 64100 }
+      responses:
+        '200':
+          description: Cycle reset
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Reminder' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /v1/reminders/{reminderId}/snooze:
+    post:
+      tags: [Reminders]
+      operationId: snoozeReminder
+      parameters: [ { $ref: '#/components/parameters/ReminderId' } ]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                days: { type: integer, enum: [7], default: 7 }
+      responses:
+        '200':
+          description: Snoozed
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Reminder' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /v1/admin/reminder-rules:
+    get:
+      tags: [Admin]
+      operationId: listReminderRules
+      responses:
+        '200':
+          description: Default rules per type
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/ReminderRule' }
+        '403': { $ref: '#/components/responses/Problem' }
+  /v1/admin/reminder-rules/{type}:
+    put:
+      tags: [Admin]
+      operationId: updateReminderRule
+      parameters:
+        - name: type
+          in: path
+          required: true
+          schema: { $ref: '#/components/schemas/ReminderType' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ReminderRule' }
+      responses:
+        '200': { description: Updated and audit-logged }
+        '400': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+  parameters:
+    VehicleId:
+      name: vehicleId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    ReminderId:
+      name: reminderId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+  responses:
+    Problem:
+      description: RFC 7807 problem details
+      content:
+        application/problem+json:
+          schema:
+            type: object
+            properties:
+              type: { type: string }
+              title: { type: string }
+              status: { type: integer }
+              detail: { type: string }
+              errors:
+                type: object
+                additionalProperties: { type: array, items: { type: string } }
+  schemas:
+    ReminderType:
+      type: string
+      enum: [periodic_maintenance, oil_change, seasonal_tire, inspection, insurance_renewal]
+    ReminderStatus:
+      type: string
+      enum: [upcoming, due, overdue, snoozed, done, disabled]
+    Reminder:
+      type: object
+      required: [id, vehicleId, type, status, action]
+      properties:
+        id: { type: string, format: uuid }
+        vehicleId: { type: string, format: uuid }
+        plateMasked: { type: string, description: 'Display only, masked', example: '34 *** 001' }
+        type: { $ref: '#/components/schemas/ReminderType' }
+        status: { $ref: '#/components/schemas/ReminderStatus' }
+        dueDate: { type: [string, 'null'], format: date, example: '2027-01-10' }
+        dueKm: { type: [integer, 'null'], example: 65000 }
+        trigger: { type: string, enum: [km, date, season], example: date }
+        isEstimate: { type: boolean, description: 'true if dueDate is derived from estimated km/day' }
+        snoozedUntil: { type: [string, 'null'], format: date }
+        action: { $ref: '#/components/schemas/ReminderAction' }
+    ReminderAction:
+      type: object
+      required: [kind, route]
+      properties:
+        kind: { type: string, enum: [find_station, insurance_quote, inspection_info] }
+        serviceCategory: { type: [string, 'null'], example: service }
+        route: { type: string, description: 'go_router location in the mobile app', example: '/map?category=service' }
+    VehicleReminders:
+      type: object
+      properties:
+        vehicleId: { type: string, format: uuid }
+        lastOdometer:
+          type: [object, 'null']
+          properties:
+            km: { type: integer, example: 64200 }
+            recordedAt: { type: string, format: date }
+        needsOdometerUpdate: { type: boolean }
+        reminders:
+          type: array
+          items: { $ref: '#/components/schemas/Reminder' }
+    ReminderSettings:
+      type: object
+      properties:
+        currentKm: { type: integer, minimum: 0, example: 64200 }
+        lastMaintenanceDate: { type: [string, 'null'], format: date }
+        lastMaintenanceKm: { type: [integer, 'null'] }
+        lastOilChangeDate: { type: [string, 'null'], format: date }
+        lastOilChangeKm: { type: [integer, 'null'] }
+        inspectionDueDate: { type: [string, 'null'], format: date, example: '2027-03-01' }
+        insuranceEndDate: { type: [string, 'null'], format: date }
+        types:
+          type: array
+          items:
+            type: object
+            required: [type, enabled]
+            properties:
+              type: { $ref: '#/components/schemas/ReminderType' }
+              enabled: { type: boolean }
+              intervalKmOverride: { type: [integer, 'null'] }
+              intervalMonthsOverride: { type: [integer, 'null'] }
+    ReminderRule:
+      type: object
+      required: [type, leadDays]
+      properties:
+        type: { $ref: '#/components/schemas/ReminderType' }
+        intervalKm: { type: [integer, 'null'], example: 15000 }
+        intervalMonths: { type: [integer, 'null'], example: 12 }
+        leadDays: { type: array, items: { type: integer }, example: [30, 0, -7] }
+        leadKm: { type: [integer, 'null'], example: 1000 }
+        seasonStart: { type: [string, 'null'], description: 'MM-DD', example: '11-15' }
+        active: { type: boolean }
