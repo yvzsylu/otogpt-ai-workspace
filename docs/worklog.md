@@ -14,5 +14,5 @@ The brief asks how the result was reached, so this is the honest log. Times are 
 
 ## How I used AI
 - **Claude Code** was the primary tool: it drafted the documents and config from my decisions, and I reviewed every file. I made the decisions about scope, priorities, v1/v2 and gates.
-- I used the same rules this repo sets: small commits, no secrets (the guard hooks were active on this repo while writing it), and `make check` before every push.
+- I used the same rules this repo sets: small commits, no secrets, and `make check` before every push.
 - Demo account credentials never appear in this repo or in prompts.
