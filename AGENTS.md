@@ -49,13 +49,14 @@ docs/product/             ← product context, glossary, app map
 docs/architecture/        ← stack rules per layer + ADRs
 docs/features/<feature>/  ← spec.md, tasks.md, test-plan.md per feature
 docs/ai/                  ← orchestration, tools (MCP), guardrails
+automations/n8n/          ← n8n workflows (outside the app; API-only, PII-masked)
 .claude/                  ← agents, skills, commands, settings, hooks
 repos/otogpt-api|otogpt-mobile|otogpt-admin   ← cloned product code (not committed)
 ```
 
 ## 4. How to work (task loop)
 
-1. **Pick a task** from the feature's `tasks.md` (e.g. [maintenance reminders](docs/features/maintenance-reminders/tasks.md)). Do one task at a time, in order. Respect `depends on`.
+1. **Pick a task** from the feature's `tasks.md`. Features: [docs/features/README.md](docs/features/README.md). Do one task at a time, in order. Respect `depends on`.
 2. **Plan**: restate the goal, list the files you will touch, the tests you will add and the risks. If the task is marked 🧑 *human gate*, stop and wait for approval of the plan.
 3. **Branch**: `feat/<feature>-<task-id>-<slug>`, e.g. `feat/maint-rem-T03-due-calculator`.
 4. **Test first** where the logic is pure (calculators, mappers, validators).

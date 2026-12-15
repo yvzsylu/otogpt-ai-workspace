@@ -51,6 +51,7 @@ docs/features/<feature>/       spec.md · tasks.md · test-plan.md
 docs/ai/                       orchestration · tools (MCP) · guardrails
 .claude/                       agents · skills · commands · settings.json (permissions) · hooks
 .mcp.json, .vscode/mcp.json    MCP servers (GitHub, Supabase read-only dev, Sentry, SonarQube, Dart, Context7)
+automations/n8n/               importable n8n workflows (AI review triage, right-request escalation)
 scripts/, Makefile             setup · doctor · check (secret scan, links, hook tests)
 repos/                         product repos are cloned here (git-ignored)
 ```
